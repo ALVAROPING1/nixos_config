@@ -1,11 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   networking = {
     # TODO: try using only dhcpcd on hosts with a single ethernet port
     # use networkmanager
     networkmanager = {
-      enable = true;
+      enable = lib.mkDefault true;
       plugins = with pkgs; [ ];
     };
     # wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -31,7 +31,7 @@
     PermitRootLogin = "no";
   };
 
-  services.resolved.enable = true;
+  services.resolved.enable = lib.mkDefault true;
 
   users.users."alvaro".extraGroups = [ "networkmanager" ];
 }

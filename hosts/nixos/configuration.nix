@@ -18,7 +18,6 @@
   users.users."alvaro".packages = with pkgs; [
     piper
     qbittorrent
-    syncthing
   ];
   environment.systemPackages = with pkgs; [
     borgbackup
@@ -48,7 +47,15 @@
       management = true;
     };
   };
-  services.openssh.enable = true;
+  services = {
+    openssh.enable = true;
+    syncthing = {
+      enable = true;
+      dataDir = "/home/alvaro";
+      user = "alvaro";
+      openDefaultPorts = true;
+    };
+  };
   system.autoUpgrade.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).

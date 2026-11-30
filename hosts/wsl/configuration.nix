@@ -22,6 +22,11 @@
   services.openssh.enable = true;
   system.autoUpgrade.enable = true;
 
+  environment.variables = {
+    SSH_SK_HELPER = "/mnt/c/Windows/System32/OpenSSH/ssh-sk-helper.exe";
+  };
+
+
   # WSL uses its own bootloader/networking
   boot.loader.systemd-boot.enable = false;
   networking.networkmanager.enable = false;

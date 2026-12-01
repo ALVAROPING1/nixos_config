@@ -21,7 +21,12 @@ in
     environment.systemPackages =
       with pkgs;
       lib.optionals cfg.toolchain [
-        rust-bin.stable.latest.default
+        (rust-bin.stable.latest.default.override {
+          extensions = [
+            "rust-analyzer"
+            "rust-src"
+          ];
+        })
         cargo-nextest
         wasm-pack
       ]

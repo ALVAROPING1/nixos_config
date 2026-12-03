@@ -12,6 +12,7 @@
       enable = lib.mkDefault true;
       editor = false;
       configurationLimit = 16;
+      bootCounting.enable = true;
     };
     efi.canTouchEfiVariables = true;
     timeout = 0;

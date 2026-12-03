@@ -63,6 +63,9 @@ in
       vesktop
     ];
     programs.firefox.enable = true;
-    programs.obs-studio.enable = true;
+    programs.obs-studio = {
+      enable = true;
+      plugins = [ pkgs.obs-studio-plugins.obs-wayland-hotkeys ];
+    };
   };
 }

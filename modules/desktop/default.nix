@@ -61,11 +61,15 @@ in
       mpv
       # onlyoffice-desktopeditors
       vesktop
+      # Run obs-studio through XWayland
+      (pkgs.symlinkJoin {
+        name = "obs";
+        paths = [ config.programs.obs-studio.finalPackage ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''wrapProgram $out/bin/obs --set "QT_QPA_PLATFORM" "xcb"'';
+      })
     ];
     programs.firefox.enable = true;
-    programs.obs-studio = {
-      enable = true;
-      plugins = [ pkgs.obs-studio-plugins.obs-wayland-hotkeys ];
-    };
+    programs.obs-studio.enable = true;
   };
 }
